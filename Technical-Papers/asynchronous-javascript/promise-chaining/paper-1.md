@@ -1,69 +1,85 @@
-# How to consume an existing Promise?
+# How to chain Promises using .then()?
 
-Consuming a promise means handling its result after the asynchronous
-operation is completed.
+Promise chaining is a way of executing multiple operations in
+sequence using `.then()`.
 
-We can consume an existing promise in two ways:
+Every `.then()` returns a new promise, which allows us to attach
+another `.then()` to it.
 
-- Using `.then()`, `.catch()` and `.finally()`
-- Using `async` and `await`
-
-## 1. Using then(), catch() and finally()
+## Example
 
 ```js
-const promise = Promise.resolve("Task completed");
+const promise = Promise.resolve(10);
 
 promise
     .then((result) => {
+        return result * 2;
+    })
+    .then((result) => {
+        return result + 5;
+    })
+    .then((result) => {
         console.log(result);
-    })
-    .catch((error) => {
-        console.log(error);
-    })
-    .finally(() => {
-        console.log("Execution finished");
     });
 ```
 
 Output:
 
 ```text
-Task completed
-Execution finished
+25
 ```
 
-- `then()` handles the successful result.
-- `catch()` handles the rejected promise.
-- `finally()` executes whether the promise is fulfilled or rejected.
+The result returned by each `.then()` is passed to the next `.then()`.
 
-## 2. Using async and await
-
-The `await` keyword waits for a promise to settle before continuing
-the execution of the async function.
+## Chaining Asynchronous Operations
 
 ```js
-const promise = Promise.resolve("Task completed");
-
-async function getResult() {
-    try {
-        const result = await promise;
-        console.log(result);
-    } catch (error) {
-        console.log(error);
-    } finally {
-        console.log("Execution finished");
-    }
+function getNumber() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(10);
+        }, 1000);
+    });
 }
 
-getResult();
+getNumber()
+    .then((result) => {
+        return getNumber().then((number) => result + number);
+    })
+    .then((result) => {
+        console.log(result);
+    });
 ```
 
 Output:
 
 ```text
-Task completed
-Execution finished
+20
 ```
 
-Here, `try` handles the successful result and `catch` handles
-the error if the promise is rejected.
+If a `.then()` returns a promise, the next `.then()` waits for
+that promise to be fulfilled.
+
+## Error Handling
+
+```js
+Promise.resolve(10)
+    .then((result) => {
+        throw new Error("Something went wrong");
+    })
+    .then((result) => {
+        console.log(result);
+    })
+    .catch((error) => {
+        console.log(error.message);
+    });
+```
+
+Output:
+
+```text
+Something went wrong
+```
+
+If an error occurs, the remaining success handlers are skipped
+until a rejection handler is found.
