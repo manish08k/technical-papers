@@ -1,10 +1,10 @@
-# What happens when an Error gets thrown inside .then()?
+# What happens when an Error gets thrown inside .then() without .catch()?
 
 When an error is thrown inside a `.then()` callback, the promise
 returned by that `.then()` becomes rejected.
 
-The remaining `.then()` success callbacks are skipped, and the
-error is passed to the next `.catch()` in the promise chain.
+If there is no `.catch()` or other rejection handler, it results
+in an unhandled promise rejection.
 
 ## Example
 
@@ -16,9 +16,6 @@ Promise.resolve(10)
     })
     .then((result) => {
         console.log("Second then");
-    })
-    .catch((error) => {
-        console.log(error.message);
     });
 ```
 
@@ -26,13 +23,22 @@ Output:
 
 ```text
 10
-Something went wrong
+Error: Something went wrong
 ```
 
-Here, the second `.then()` is skipped because an error is thrown
-inside the first `.then()`.
+The second `.then()` is skipped because the previous promise
+is rejected and there is no rejection handler.
 
-## Continuing after .catch()
+## Behaviour in Browser and Node.js
+
+- In browsers, an unhandled promise rejection is usually reported
+  in the developer console.
+- In Node.js, an unhandled promise rejection can terminate
+  the process. This is the default behaviour in modern Node.js.
+
+## How to Avoid It?
+
+We can handle the error by adding `.catch()` to the promise chain.
 
 ```js
 Promise.resolve(10)
@@ -41,20 +47,5 @@ Promise.resolve(10)
     })
     .catch((error) => {
         console.log(error.message);
-        return 20;
-    })
-    .then((result) => {
-        console.log(result);
     });
 ```
-
-Output:
-
-```text
-Task failed
-20
-```
-
-Once `.catch()` handles the error and returns a value, the
-promise chain continues normally.
-
