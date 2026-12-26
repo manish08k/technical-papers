@@ -269,24 +269,3 @@ Django's `runserver` is intended for development, not production.
 | Example servers    | Gunicorn, Waitress                               | Uvicorn, Daphne, Hypercorn                                                    |
 | Django entry point | `wsgi.py`                                        | `asgi.py`                                                                     |
 
-## 5. Quick revision
-
-- SECRET_KEY signs data; it is not a general encryption key.
-- Django enables six apps and seven middleware entries by default in the standard Django 4.0 project template.
-- Middleware wraps request and response handling.
-- CSRF concerns unwanted authenticated actions; XSS concerns execution of untrusted browser code; clickjacking concerns deceptive UI interactions.
-- Authentication identifies the user; authorization decides what the user may do.
-- WSGI connects a Python application and compatible server; ASGI additionally supports asynchronous event-based protocols.
-
-## References
-
-- [Django 4.0 security documentation](https://docs.djangoproject.com/en/4.0/topics/security/)
-- [Django middleware](https://docs.djangoproject.com/en/4.0/topics/http/middleware/)
-- [Built-in middleware reference](https://docs.djangoproject.com/en/4.0/ref/middleware/)
-- [Django settings reference](https://docs.djangoproject.com/en/4.0/ref/settings/)
-- [Django contributed applications](https://docs.djangoproject.com/en/4.0/ref/contrib/)
-- [WSGI overview](https://en.wikipedia.org/wiki/Web_Server_Gateway_Interface)
-- [PEP 3333](https://peps.python.org/pep-3333/)
-- [Supported Django releases](https://www.djangoproject.com/download/)
-
-**Version note:** The requested Django 4.0 documentation is useful for studying these concepts, but Django 4.0 is unsupported. Use a supported, patched Django version for actual deployment. Examples are illustrative and have not been executed against a specific project.
