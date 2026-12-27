@@ -325,27 +325,3 @@ except IntegrityError:
 `transaction.on_commit(callback)` schedules a callback after a successful commit. This is useful for sending notifications or enqueueing background jobs only after data is committed. Database rollback does not undo external API calls, emails, files or changes to in-memory Python objects. `atomic()` applies to one database connection, not a distributed transaction across databases.
 
 `ATOMIC_REQUESTS=True` wraps each view in a transaction for the configured database; middleware and streaming response generation are outside that transaction. Keep transactions short to reduce lock contention.
-
-## Quick revision
-
-  Concept              Key idea
-  -------------------- -------------------------------------------
-  ORM                  Python interface to relational data
-  QuerySet             Lazy, chainable query representation
-  `qs.query`           Inspect generated SQL
-  Aggregation          Summary across selected rows
-  Annotation           Computed value per row or group
-  Migration            Version-controlled model/schema evolution
-  Transaction          Logical unit of database operations
-  Atomic transaction   All-or-nothing database changes
-
-## Official references
-
--   [Django database queries](https://docs.djangoproject.com/en/4.0/topics/db/queries/)
--   [QuerySet API](https://docs.djangoproject.com/en/4.0/ref/models/querysets/)
--   [Aggregation](https://docs.djangoproject.com/en/4.0/topics/db/aggregation/)
--   [Migrations](https://docs.djangoproject.com/en/4.0/topics/migrations/)
--   [Transactions](https://docs.djangoproject.com/en/4.0/topics/db/transactions/)
--   [PostgreSQL transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
-
-Examples are illustrative and have not been executed against a live Django project. Django 4.0 is no longer supported; use a supported release for production.
